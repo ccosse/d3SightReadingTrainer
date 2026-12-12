@@ -7,7 +7,7 @@
         <q-tooltip v-if="store.tooltipsEnabled">{{ leftOpen ? 'Hide' : 'Show' }} workspace controls</q-tooltip>
       </q-btn>
       <strong class="unified-heading">Unified</strong>
-      <div class="unified-key">{{ store.currentKey.label }} · {{ store.currentMode }}</div>
+      <div class="unified-key">{{ store.currentMode === 'minor' ? store.currentMinorLabel : store.currentKey.label }} · {{ store.currentMode }}</div>
       <q-space />
       <q-btn dense flat round icon="fiber_manual_record" color="red-5" :disable="store.srtRecording" aria-label="Record MIDI take" @click="store.requestSrtRecord()" />
       <q-badge v-if="store.srtRecording" color="negative" label="REC" />
@@ -178,7 +178,7 @@
         <q-expansion-item dense icon="info_outline" label="Session details" header-class="text-grey-4">
           <div class="session-inspector">
             <div class="session-topline">
-              <div><div class="session-label">Key / mode</div><div class="session-value">{{ store.currentKey.label }} · {{ store.currentMode }}</div></div>
+              <div><div class="session-label">Key / mode</div><div class="session-value">{{ store.currentMode === 'minor' ? store.currentMinorLabel : store.currentKey.label }} · {{ store.currentMode }}</div></div>
               <div><div class="session-label">Transport</div><div class="session-value">{{ store.srtTransportState }}</div></div>
             </div>
             <div class="session-label">Inspecting</div>
