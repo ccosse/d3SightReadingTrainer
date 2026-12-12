@@ -2,7 +2,7 @@
   <main class="homepage-demo" aria-label="Interactive d3 Sight Reading Trainer demo">
     <div class="demo-toolbar">
       <span class="demo-title">d3 Sight Reading Trainer</span>
-      <span class="demo-key">{{ store.currentKey.label }} · {{ store.currentMode }}</span>
+      <span class="demo-key">{{ store.currentMode === 'minor' ? store.currentMinorLabel : store.currentKey.label }} · {{ store.currentMode }}</span>
       <div class="demo-controls">
         <button type="button" :aria-label="playing ? 'Pause music' : 'Play generated sight reading exercise'" @click="togglePlay">{{ playing ? 'Ⅱ Pause' : '▶ Play' }}</button>
         <button type="button" aria-label="Generate another musical exercise" @click="newExercise">↻ New</button>
