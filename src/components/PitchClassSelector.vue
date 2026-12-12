@@ -37,7 +37,7 @@
           <span class="pitch-name">{{ name }}</span>
           <span v-if="store.scaleDegree(pitchClass)" class="scale-degree">{{ store.scaleDegree(pitchClass) }}</span>
           <q-tooltip v-if="store.tooltipsEnabled">
-            {{ name }}{{ store.scaleDegree(pitchClass) ? ` · degree ${store.scaleDegree(pitchClass)} of ${store.currentMode === 'minor' ? store.currentMinorLabel : store.currentKey.label} ${store.currentMode}` : ` · outside ${store.currentMode === 'minor' ? store.currentMinorLabel : store.currentKey.label + ' major'}` }}.
+            {{ name }}{{ store.scaleDegree(pitchClass) ? ` · degree ${store.scaleDegree(pitchClass)} of ${store.currentMode === 'minor' ? store.currentKey.relativeMinor.replace(/ minor$/, '') : store.currentKey.label} ${store.currentMode}` : ` · outside ${store.currentMode === 'minor' ? store.currentMinorLabel : store.currentKey.label + ' major'}` }}.
             Drag this note onto the staff to place it.
           </q-tooltip>
         </q-btn>
